@@ -9,16 +9,21 @@ HF_TOKEN = os.environ.get("HF_TOKEN", "")
 
 def call_llm(chunks: list[str], question: str) -> str:
     context = "\n\n---\n\n".join(chunks)
-    prompt = f"Context:\n{context}\n\nQuestion: {question}\nAnswer:"
     response = req.post(
-        "https://router.huggingface.co/hf-inference/models/mistralai/Mistral-7B-Instruct-v0.3",
+        "https://router.huggingface.co/v1/chat/completions",
         headers={"Authorization": f"Bearer {HF_TOKEN}"},
-        json={"inputs": prompt, "parameters": {"max_new_tokens": 300}}
+        json={
+            "model": "mistralai/Mistral-7B-Instruct-v0.3",
+            "messages": [
+                {"role": "system", "content": "Answer only from the context provided."},
+                {"role": "user", "content": f"Context:\n{context}\n\nQuestion: {question}"}
+            ],
+            "max_tokens": 300
+        }
     )
     result = response.json()
-    # Return raw result for debugging
-    if isinstance(result, list):
-        return result[0]["generated_text"].split("Answer:")[-1].strip()
+    if "choices" in result:
+        return result["choices"][0]["message"]["content"]
     return str(result)
 
 class Query(BaseModel):
