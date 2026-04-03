@@ -6,7 +6,7 @@ import streamlit as st
 API_URL = os.environ.get("API_URL", "http://localhost:8000")
 
 st.set_page_config(page_title="RAG Q&A", page_icon="📚")
-st.title("📚 RAG — Document Q&A")
+st.title("📚 Anthro Answers — UPSC Anthropology QRAG — Document Q&AA")
 st.caption("Ask questions about your uploaded corpus.")
 
 with st.sidebar:
