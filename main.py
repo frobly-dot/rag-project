@@ -16,7 +16,10 @@ def call_llm(chunks: list[str], question: str) -> str:
         json={"inputs": prompt, "parameters": {"max_new_tokens": 300}}
     )
     result = response.json()
-    return result[0]["generated_text"].split("Answer:")[-1].strip()
+    # Return raw result for debugging
+    if isinstance(result, list):
+        return result[0]["generated_text"].split("Answer:")[-1].strip()
+    return str(result)
 
 class Query(BaseModel):
     question: str
@@ -42,5 +45,8 @@ def ask(q: Query):
     if not q.question.strip():
         raise HTTPException(status_code=400, detail="Question cannot be empty")
     chunks = retrieve(q.question, q.k)
-    answer = call_llm(chunks, q.question)
+    try:
+        answer = call_llm(chunks, q.question)
+    except Exception as e:
+        answer = f"LLM error: {str(e)}"
     return {"answer": answer, "sources": chunks}
