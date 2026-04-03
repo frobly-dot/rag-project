@@ -1,6 +1,13 @@
-# Anthro Answers — UPSC Anthropology Q&A
+---
+title: Anthro Answers
+emoji: 📚
+colorFrom: blue
+colorTo: green
+sdk: docker
+pinned: false
+---
 
-A RAG-based Q&A system powered by the Bhasme Anthropology corpus.
+# Anthro Answers — UPSC Anthropology Q&A
 
 **Live Demo:** https://rag-project-lqyafucc5zqn9ygsb5unjd.streamlit.app  
 **API:** https://frodo2690-rag-project.hf.space
@@ -9,7 +16,6 @@ A RAG-based Q&A system powered by the Bhasme Anthropology corpus.
 - FastAPI + ChromaDB + fastembed
 - Llama 3.1 via HuggingFace Inference API
 - Streamlit frontend
-- Deployed on HuggingFace Spaces
 
 ## Evaluation Results
 
@@ -18,10 +24,3 @@ A RAG-based Q&A system powered by the Bhasme Anthropology corpus.
 | 3 | 1.00 | 0.90 |
 | 5 | 1.00 | 0.90 |
 | 10 | 1.00 | 0.90 |
-
-## Setup
-```bash
-python ingest.py --pdf your_corpus.pdf
-uvicorn main:app --reload --port 8000
-streamlit run app.py
-```
