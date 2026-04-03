@@ -11,7 +11,7 @@ def call_llm(chunks: list[str], question: str) -> str:
     context = "\n\n---\n\n".join(chunks)
     prompt = f"Context:\n{context}\n\nQuestion: {question}\nAnswer:"
     response = req.post(
-        "https://api-inference.huggingface.co/models/mistralai/Mistral-7B-Instruct-v0.3",
+        "https://router.huggingface.co/hf-inference/models/mistralai/Mistral-7B-Instruct-v0.3",
         headers={"Authorization": f"Bearer {HF_TOKEN}"},
         json={"inputs": prompt, "parameters": {"max_new_tokens": 300}}
     )
