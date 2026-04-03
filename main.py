@@ -13,7 +13,7 @@ def call_llm(chunks: list[str], question: str) -> str:
         "https://router.huggingface.co/v1/chat/completions",
         headers={"Authorization": f"Bearer {HF_TOKEN}"},
         json={
-            "model": "mistralai/Mistral-7B-Instruct-v0.3",
+            "model": "meta-llama/Llama-3.1-8B-Instruct",
             "messages": [
                 {"role": "system", "content": "Answer only from the context provided."},
                 {"role": "user", "content": f"Context:\n{context}\n\nQuestion: {question}"}
